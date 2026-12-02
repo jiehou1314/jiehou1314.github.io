@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇文的小站</title>
+<style>
+  :root{
+    --bg:#08090d;
+    --fg:#eef1f7;
+    --dim:#8d97ab;
+    --line:rgba(255,255,255,.09);
+    --accent:#5b8cff;
+    --accent2:#c86bff;
+    --card:rgba(255,255,255,.045);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.65;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(700px 500px at 12% -5%, rgba(91,140,255,.28), transparent 65%),
+      radial-gradient(600px 460px at 92% 8%, rgba(200,107,255,.20), transparent 62%),
+      radial-gradient(800px 600px at 50% 110%, rgba(40,220,190,.12), transparent 65%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* 导航 */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    background:rgba(8,9,13,.62);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.5px}
+  .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px rgba(91,140,255,.9)}
+  .links{display:flex;gap:6px;font-size:14px;color:var(--dim)}
+  .links a{color:inherit;text-decoration:none;padding:7px 12px;border-radius:9px;transition:.22s}
+  .links a:hover{color:var(--fg);background:rgba(255,255,255,.07)}
+  @media (max-width:560px){.links a{padding:7px 8px;font-size:13px}}
+
+  /* Hero */
+  header.hero{padding:74px 0 54px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#b9c6e6;
+    border:1px solid var(--line);background:var(--card);padding:6px 13px;border-radius:999px;margin-bottom:24px;
+  }
+  .pulse{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+  h1{
+    font-size:clamp(34px,7.5vw,60px);line-height:1.12;letter-spacing:-1.5px;font-weight:800;
+    background:linear-gradient(120deg,#fff 15%,#9fb6ff 52%,#d3a3ff 88%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .type{height:32px;margin-top:14px;font-size:16px;color:var(--dim)}
+  .type b{color:var(--fg);font-weight:600}
+  .cursor{display:inline-block;width:2px;height:17px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(2) infinite;margin-left:2px}
+  @keyframes blink{50%{opacity:0}}
+  .btn{
+    display:inline-block;margin:30px 7px 0;padding:13px 26px;border-radius:14px;font-size:15px;font-weight:600;
+    text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(135deg,rgba(91,140,255,.95),rgba(200,107,255,.9));
+    box-shadow:0 12px 30px -10px rgba(91,140,255,.8);transition:transform .2s,box-shadow .2s;
+  }
+  .btn.ghost{background:rgba(255,255,255,.05);box-shadow:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+
+  /* 通用区块 */
+  section{padding:52px 0}
+  .stitle{font-size:13px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:22px}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding:22px;transition:border-color .25s,transform .25s;
+  }
+  .card:hover{border-color:rgba(120,160,255,.45);transform:translateY(-3px)}
+
+  /* 数据卡 */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .stat{text-align:center;padding:22px 8px}
+  .stat .n{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(135deg,#fff,#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:12.5px;color:var(--dim);margin-top:4px}
+
+  /* 关于 + 标签 */
+  .about{display:grid;grid-template-columns:1.25fr .95fr;gap:14px}
+  @media (max-width:680px){.about{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+  .about p{color:#c3cbdd;font-size:15px}
+  .about p + p{margin-top:12px}
+  .about .hl{color:#fff;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .tag{font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.05);color:#cfd8ec;transition:.2s}
+  .tag:hover{border-color:rgba(140,175,255,.6);color:#fff;background:rgba(91,140,255,.18)}
+  .clock{font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;letter-spacing:-1px;margin-top:6px}
+  .clock small{font-size:12px;color:var(--dim);font-weight:400;display:block;letter-spacing:2px;margin-top:2px}
+
+  /* 留言板 */
+  .composer{display:flex;gap:10px;margin-bottom:16px}
+  input,textarea{
+    width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;
+    color:var(--fg);padding:12px 14px;font-size:14.5px;font-family:inherit;outline:none;transition:.2s;
+  }
+  input:focus,textarea:focus{border-color:rgba(120,160,255,.7);background:rgba(91,140,255,.09)}
+  input::placeholder,textarea::placeholder{color:#6b7688}
+  button{font-family:inherit;cursor:pointer}
+  .send{
+    flex:0 0 auto;padding:0 22px;border:none;border-radius:12px;font-size:14.5px;font-weight:600;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));transition:.2s;
+  }
+  .send:active{transform:scale(.97)}
+  .msg{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .msg:last-child{border-bottom:none}
+  .av{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
+    font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#4a6cff,#b25bff)}
+  .mt{font-size:13px;color:var(--dim);margin-bottom:2px}
+  .mt b{color:#e8eefc;font-weight:600;margin-right:8px}
+  .mc{font-size:14.5px;color:#d5dcec;word-break:break-word;white-space:pre-wrap}
+  .del{margin-left:auto;background:none;border:none;color:#5d6678;font-size:12px;padding:0 4px;transition:.2s}
+  .del:hover{color:#ff6b81}
+  .empty{text-align:center;color:#5f6a7d;font-size:14px;padding:26px 0}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;color:#5f6a7d;font-size:13px}
+  .foot-links{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
+  .foot-links a{color:#8b96ac;text-decoration:none}
+  .foot-links a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span><span>汇文的小站</span></div>
+    <div class="links">
+      <a href="#about">关于</a>
+      <a href="#board">留言</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="pulse"></span><span>站点已上线 · 内网穿透中</span></div>
+    <h1>一个小站，<br>写着我的日常。</h1>
+    <div class="type"><span id="typed"></span><span class="cursor"></span></div>
+    <a class="btn" href="#board">去留言</a>
+    <a class="btn ghost" href="#about">先看看</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stitle">关于我</div>
+    <div class="about">
+      <div class="card">
+        <p>你好，我是 <span class="hl">叶汇文</span>，一个还在上学的普通人。</p>
+        <p>喜欢折腾电脑：装系统、刷机、写几行代码，偶尔把一个想法做成能点开的小页面。这个站是我自己写的，放在一台云主机上，用隧道把它推到了公网。</p>
+        <div class="tags">
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Python</span>
+          <span class="tag">安卓刷机</span>
+          <span class="tag">动漫</span>
+          <span class="tag">游戏</span>
+          <span class="tag">闲鱼捡漏</span>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="clock" id="clock">--:--:--<small>本地时间</small></div>
+        <div style="margin-top:22px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden">
+          <div id="bar" style="height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .9s"></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--dim);margin-top:9px">今天已经过去 <span id="pct">0%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stitle">一些数字</div>
+    <div class="stats">
+      <div class="card stat"><div class="n" id="s1">0</div><div class="l">页面加载次数</div></div>
+      <div class="card stat"><div class="n" id="s2">0</div><div class="l">留言条数</div></div>
+      <div class="card stat"><div class="n" id="s3">0</div><div class="l">天 / 建站至今</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="stitle">留言板</div>
+    <div class="card">
+      <div class="composer">
+        <input id="name" maxlength="12" placeholder="你的名字（可留空）">
+        <button class="send" id="send">发送</button>
+      </div>
+      <textarea id="text" rows="2" maxlength="140" placeholder="说点什么…（最多 140 字）"></textarea>
+      <div id="list" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="stitle">联系</div>
+    <div class="card">
+      <p style="color:#c3cbdd;font-size:15px">想聊天、想换链接、想让我加个功能，都可以在留言板留下方式。</p>
+      <p style="color:var(--dim);font-size:13.5px;margin-top:10px">本站为纯静态单文件页面，不收集任何账号信息；留言只保存在你当前浏览器的本地存储里。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-links">
+    <a href="#about">关于</a><a href="#board">留言</a><a href="#contact">联系</a>
+  </div>
+  <div>© <span id="year"></span> 汇文的小站 · 自建自部署</div>
+</footer>
+
+<script>
+/* ===== 打字机 ===== */
+(function(){
+  var lines = ["学生 / 业余折腾电脑的","写点 HTML，偶尔刷个机","把想法做成能点开的东西"];
+  var el = document.getElementById("typed"), li = 0, ci = 0, del = false;
+  function tick(){
+    var s = lines[li];
+    el.textContent = del ? s.slice(0, --ci) : s.slice(0, ++ci);
+    var wait = del ? 40 : 95;
+    if(!del && ci === s.length){ del = true; wait = 1500; }
+    else if(del && ci === 0){ del = false; li = (li + 1) % lines.length; wait = 320; }
+    setTimeout(tick, wait);
+  }
+  tick();
+})();
+
+/* ===== 时钟 + 今日进度 ===== */
+function pad(n){ return n < 10 ? "0" + n : "" + n; }
+function clock(){
+  var d = new Date();
+  document.getElementById("clock").innerHTML =
+    pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) +
+    "<small>本地时间</small>";
+  var p = ((d.getHours()*3600 + d.getMinutes()*60 + d.getSeconds()) / 86400) * 100;
+  document.getElementById("bar").style.width = p.toFixed(1) + "%";
+  document.getElementById("pct").textContent = p.toFixed(1) + "%";
+}
+clock(); setInterval(clock, 1000);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ===== 数字滚动 ===== */
+function countTo(id, target, suffix){
+  var el = document.getElementById(id), cur = 0, step = Math.max(1, Math.ceil(target / 28));
+  var t = setInterval(function(){
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(t); }
+    el.textContent = cur + (suffix || "");
+  }, 28);
+}
+
+/* ===== 留言板（localStorage） ===== */
+var KEY = "huiwen_board_v1";
+function load(){
+  try{ return JSON.parse(localStorage.getItem(KEY) || "[]"); }catch(e){ return []; }
+}
+function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+
+function render(){
+  var arr = load(), list = document.getElementById("list");
+  document.getElementById("s2").textContent = arr.length;
+  if(!arr.length){
+    list.innerHTML = '<div class="empty">还没有留言，来当第一个吧 👋</div>';
+    return;
+  }
+  list.innerHTML = "";
+  arr.slice().reverse().forEach(function(m){
+    var row = document.createElement("div");
+    row.className = "msg";
+    var av = document.createElement("div");
+    av.className = "av";
+    av.textContent = (m.n || "匿").slice(0, 1);
+    var box = document.createElement("div");
+    box.style.flex = "1";
+    var mt = document.createElement("div");
+    mt.className = "mt";
+    var nm = document.createElement("b");
+    nm.textContent = m.n || "匿名";
+    mt.appendChild(nm);
+    mt.appendChild(document.createTextNode(m.t));
+    var mc = document.createElement("div");
+    mc.className = "mc";
+    mc.textContent = m.c;
+    box.appendChild(mt); box.appendChild(mc);
+    var del = document.createElement("button");
+    del.className = "del"; del.textContent = "删除";
+    del.onclick = function(){
+      var a = load().filter(function(x){ return x.id !== m.id; });
+      save(a); render();
+    };
+    row.appendChild(av); row.appendChild(box); row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("send").onclick = function(){
+  var text = document.getElementById("text").value.trim();
+  if(!text){ document.getElementById("text").focus(); return; }
+  var arr = load();
+  var d = new Date();
+  arr.push({
+    id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    n: document.getElementById("name").value.trim(),
+    c: text,
+    t: (d.getMonth()+1) + "-" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes())
+  });
+  save(arr);
+  document.getElementById("text").value = "";
+  render();
+};
+document.getElementById("text").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && (e.ctrlKey || e.metaKey)) document.getElementById("send").click();
+});
+
+/* ===== 浏览量（本地计数） ===== */
+var VKEY = "huiwen_views_v1";
+var v = parseInt(localStorage.getItem(VKEY) || "0", 10) + 1;
+try{ localStorage.setItem(VKEY, v); }catch(e){}
+render();
+countTo("s1", v);
+countTo("s2", load().length);
+countTo("s3", Math.max(1, Math.floor((Date.now() - new Date(2026, 11, 3).getTime()) / 86400000) + 1));
+</script>
+</body>
+</html>
